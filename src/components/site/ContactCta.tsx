@@ -5,11 +5,28 @@ import { CtaLink, Deco, container } from "./ui";
 
 const icons = { location: MapPin, phone: Phone, whatsapp: MessageCircle, social: AtSign, hours: Clock } as const;
 
+const ctaEmbers = [
+  { l: 12, d: 0.4, x: 20 },
+  { l: 29, d: 2.1, x: -25 },
+  { l: 48, d: 1.2, x: 18 },
+  { l: 67, d: 3.0, x: -20 },
+  { l: 85, d: 0.8, x: 26 },
+];
+
 export function ContactCta() {
   return (
     <>
       <section className="cta relative overflow-hidden bg-primary py-24 text-primary-foreground md:py-40">
         <div className="bg-dots absolute inset-0 text-primary-foreground/10" aria-hidden />
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          {ctaEmbers.map((e) => (
+            <span
+              key={e.l}
+              className="ember absolute bottom-[6%] size-1.5 rounded-full bg-primary-foreground/75"
+              style={{ left: `${e.l}%`, animationDelay: `${e.d}s`, ["--ember-x" as string]: `${e.x}px` }}
+            />
+          ))}
+        </div>
         <Deco pic={pics.topBun} className="-left-16 -top-10 w-56 md:w-96" rotate={-18} speed={1.2} />
         <Deco pic={pics.chicken} className="-bottom-12 -right-16 w-60 md:w-[26rem]" rotate={14} speed={0.9} delay={1} />
         <div className={`${container} relative text-center`}>

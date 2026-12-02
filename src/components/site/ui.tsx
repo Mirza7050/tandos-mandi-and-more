@@ -10,6 +10,8 @@ const tones = {
   redOnDark: "bg-primary text-primary-foreground hover:bg-ink-foreground hover:text-ink",
   ink: "bg-ink text-ink-foreground hover:bg-ink-foreground hover:text-ink",
   outline: "border border-foreground text-foreground hover:bg-foreground hover:text-background",
+  outlineOnDark:
+    "border border-ink-foreground/30 text-ink-foreground hover:border-ink-foreground hover:bg-ink-foreground hover:text-ink",
 } as const;
 
 export function CtaLink({

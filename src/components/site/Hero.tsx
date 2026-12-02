@@ -13,13 +13,23 @@ const layers: { key: string; label: string; pic: Pic; w: number; top: number; ex
   { key: "top-bun", label: "Sesame bun", pic: pics.topBun, w: 84, top: 8, ex: 0, ey: -172, er: -7 },
 ];
 
+const heroEmbers = [
+  { l: 16, d: 0.2, x: 24 },
+  { l: 28, d: 1.8, x: -28 },
+  { l: 42, d: 0.9, x: 18 },
+  { l: 58, d: 2.7, x: -22 },
+  { l: 71, d: 1.1, x: 30 },
+  { l: 84, d: 3.4, x: -16 },
+];
+
 export function Hero() {
   return (
-    <section id="home" className="hero relative h-svh min-h-[620px] overflow-hidden bg-background">
-      <div className="bg-dots absolute inset-0 text-foreground/[0.07]" aria-hidden />
+    <section id="home" className="hero relative h-svh min-h-[620px] overflow-hidden bg-ink text-ink-foreground">
+      <div className="bg-dots absolute inset-0 text-ink-foreground/[0.06]" aria-hidden />
+      <div className="flame-glow flame-pulse pointer-events-none absolute right-[-10%] top-[8%] size-[70vw] max-w-[920px] rounded-full blur-3xl lg:right-[2%]" aria-hidden />
       <p
         aria-hidden
-        className="hero-word display pointer-events-none absolute -bottom-[0.12em] left-0 whitespace-nowrap text-[26vw] text-foreground/[0.05] lg:text-[19vw]"
+        className="hero-word display pointer-events-none absolute -bottom-[0.12em] left-0 whitespace-nowrap text-[26vw] text-ink-foreground/[0.045] lg:text-[19vw]"
       >
         Flame grilled
       </p>
@@ -27,30 +37,39 @@ export function Hero() {
       <div className={`${container} relative flex h-full flex-col pt-20 md:pt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10`}>
         <div className="hero-copy relative z-10 pt-4 lg:pt-0">
           <p className="eyebrow flex items-center gap-3 text-primary">
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+            </span>
             <span className="h-px w-8 bg-primary" aria-hidden />
             Hyderabad
           </p>
           <h1 className="mt-4 lg:mt-6">
-            <span className="display block text-[22vw] text-foreground sm:text-[9rem] lg:text-[clamp(7rem,12.5vw,13rem)]">
+            <span className="display block text-[22vw] text-ink-foreground sm:text-[9rem] lg:text-[clamp(7rem,12.5vw,13rem)]">
               Tando&rsquo;s
             </span>
             <span className="display mt-1 block text-[7.4vw] text-primary sm:text-5xl lg:text-[clamp(2.2rem,4.1vw,4.3rem)]">
               Flame grilled chicken
             </span>
           </h1>
-          <p className="mt-4 font-serif text-2xl italic text-foreground lg:mt-7 lg:text-4xl">
+          <p className="mt-4 font-serif text-2xl italic text-ink-muted lg:mt-7 lg:text-4xl">
             &ldquo;Big Flavour. Real Fire. Tando&rsquo;s.&rdquo;
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-9">
-            <CtaLink href={orderHref}>Order now</CtaLink>
-            <CtaLink href="#menu" tone="outline" className="hidden sm:inline-flex">
+            <CtaLink href={orderHref} tone="redOnDark">
+              Order now
+            </CtaLink>
+            <CtaLink href="#menu" tone="outlineOnDark" className="hidden sm:inline-flex">
               See the menu
             </CtaLink>
           </div>
 
           <ol className="mt-12 hidden max-w-md grid-cols-2 gap-x-8 gap-y-2 xl:grid" aria-label="What goes into the burger">
             {layers.map((l, i) => (
-              <li key={l.key} className="hero-step flex items-baseline gap-3 border-t border-border py-2 text-sm font-semibold text-foreground">
+              <li
+                key={l.key}
+                className="hero-step flex items-baseline gap-3 border-t border-ink-foreground/15 py-2 text-sm font-semibold text-ink-foreground transition-colors duration-300"
+              >
                 <span className="eyebrow text-primary">0{i + 1}</span>
                 {l.label}
               </li>
@@ -59,8 +78,19 @@ export function Hero() {
         </div>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center lg:h-full">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+            {heroEmbers.map((e) => (
+              <span
+                key={e.l}
+                className="ember absolute bottom-[12%] size-1.5 rounded-full bg-primary"
+                style={{ left: `${e.l}%`, animationDelay: `${e.d}s`, ["--ember-x" as string]: `${e.x}px` }}
+              />
+            ))}
+          </div>
           <div className="burger-stage relative aspect-square w-[min(68vw,36svh)] lg:w-[min(36vw,52svh)]">
             <div className="burger-scale absolute inset-0">
+              <div className="spin-slow pointer-events-none absolute -inset-[4%] rounded-full border border-dashed border-ink-foreground/15" aria-hidden />
+              <div className="burger-ring pointer-events-none absolute inset-[4%] rounded-full border-2 border-primary/80 opacity-0" aria-hidden />
               <div className="burger-disc absolute inset-[4%] rounded-full bg-primary" aria-hidden />
               {layers.map((l, i) => (
                 <div
@@ -77,7 +107,7 @@ export function Hero() {
                     height={l.pic.h}
                     alt=""
                     fetchPriority={l.key === "chicken" ? "high" : "auto"}
-                    className="h-auto w-full will-change-transform"
+                    className="burger-shadow h-auto w-full will-change-transform"
                   />
                 </div>
               ))}
@@ -89,9 +119,11 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hero-hint eyebrow absolute bottom-6 right-5 z-10 flex items-center gap-3 text-foreground md:right-10" aria-hidden>
+      <div className="hero-hint eyebrow absolute bottom-6 right-5 z-10 flex items-center gap-3 text-ink-foreground/80 md:right-10" aria-hidden>
         Scroll to build
-        <span className="block h-10 w-px bg-primary" />
+        <span className="relative block h-10 w-px overflow-hidden bg-ink-foreground/20">
+          <span className="scroll-line block size-full bg-primary" />
+        </span>
       </div>
     </section>
   );

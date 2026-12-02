@@ -73,7 +73,8 @@ export function Chapters() {
             text="A generous plate built for sharing: flame-grilled chicken over fragrant spiced rice, finished with cool raita and a squeeze of lemon."
           />
           <div className="relative mx-auto w-full max-w-[720px]">
-            <div className="absolute inset-[6%] rounded-full bg-primary/25 blur-3xl" aria-hidden />
+            <div className="flame-pulse absolute inset-[6%] rounded-full bg-primary/25 blur-3xl" aria-hidden />
+            <div className="spin-slow pointer-events-none absolute inset-[2%] rounded-full border border-dashed border-ink-foreground/15" aria-hidden />
             <div className="pointer-events-none absolute inset-x-[20%] -top-[8%] z-20 h-[60%]" aria-hidden>
               <span className="steam absolute bottom-0 left-[10%] h-full w-1/3 rounded-full bg-ink-foreground/25 blur-2xl" />
               <span className="steam absolute bottom-0 left-[38%] h-full w-1/3 rounded-full bg-ink-foreground/20 blur-2xl" style={{ animationDelay: "2s" }} />
@@ -104,15 +105,18 @@ export function Chapters() {
         <div className={`${container} relative grid items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
           <div className="relative mx-auto aspect-square w-full max-w-[680px] lg:order-none">
             <div className="wrap-disc absolute inset-[8%] rounded-full bg-primary" aria-hidden />
+            <div className="spin-slow pointer-events-none absolute inset-[4%] rounded-full border border-dashed border-foreground/20" aria-hidden />
             <div className="absolute inset-[8%] rounded-full border border-foreground/15" style={{ transform: "scale(1.16)" }} aria-hidden />
-            <img
-              src={pics.wrap.src}
-              width={pics.wrap.w}
-              height={pics.wrap.h}
-              alt="Grilled chicken wrap with lettuce, tomato and garlic sauce"
-              loading="lazy"
-              className="wrap-img absolute left-1/2 top-1/2 h-auto w-[108%] max-w-none -translate-x-1/2 -translate-y-1/2"
-            />
+            <div className="pointer-events-none absolute left-[46%] top-1/2 w-[96%] -translate-x-1/2 -translate-y-1/2">
+              <img
+                src={pics.wrap.src}
+                width={pics.wrap.w}
+                height={pics.wrap.h}
+                alt="Grilled chicken wrap with lettuce, tomato and garlic sauce"
+                loading="lazy"
+                className="wrap-img h-auto w-full"
+              />
+            </div>
             <Deco pic={pics.lettuce} className="-left-4 top-[6%] w-28 md:w-44" speed={1.2} rotate={-25} />
             <Deco pic={pics.tomato} className="right-0 top-[2%] w-24 md:w-36" speed={0.8} rotate={20} delay={1.2} />
             <Deco pic={pics.coriander2} className="bottom-[4%] left-[6%] w-20 md:w-28" speed={1.5} delay={0.4} />
@@ -148,7 +152,7 @@ export function Chapters() {
             text="Layer upon layer of marinated chicken, turning slowly by the fire until the edges char — then carved fresh for every order."
           />
           <div className="relative mx-auto h-[560px] w-full max-w-[520px] md:h-[720px]">
-            <div className="absolute inset-x-[10%] bottom-0 top-[10%] rounded-full bg-primary/45 blur-3xl" aria-hidden />
+            <div className="flame-pulse absolute inset-x-[10%] bottom-0 top-[10%] rounded-full bg-primary/45 blur-3xl" aria-hidden />
             <div className="arch absolute inset-x-[14%] bottom-[6%] top-[8%] border border-primary/60" aria-hidden />
             <div className="pointer-events-none absolute inset-0" aria-hidden>
               {embers.map((e) => (

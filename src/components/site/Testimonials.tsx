@@ -25,7 +25,11 @@ export function Testimonials() {
               className="size-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 -right-3 grid size-28 place-items-center rounded-full bg-primary text-primary-foreground md:-right-8 md:size-36" aria-hidden>
+          <div
+            data-rotate-scroll
+            className="absolute -bottom-6 -right-3 grid size-28 place-items-center rounded-full bg-primary text-primary-foreground shadow-xl md:-right-8 md:size-36"
+            aria-hidden
+          >
             <Quote className="size-10 fill-current md:size-14" />
           </div>
           <Deco pic={pics.chilliFresh} className="-left-8 top-[30%] w-28 md:-left-16 md:w-44" rotate={-30} speed={1.2} />

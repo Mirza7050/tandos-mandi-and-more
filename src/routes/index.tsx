@@ -5,6 +5,7 @@ import { Chapters } from "@/components/site/Chapters";
 import { ContactCta } from "@/components/site/ContactCta";
 import { Hero } from "@/components/site/Hero";
 import { MenuSection } from "@/components/site/MenuSection";
+import { Preloader } from "@/components/site/Preloader";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Testimonials } from "@/components/site/Testimonials";
 import { initSite } from "@/components/site/animations";
@@ -38,6 +39,7 @@ function Index() {
 
   return (
     <div ref={root}>
+      <Preloader />
       <SiteNav />
       <main>
         <Hero />

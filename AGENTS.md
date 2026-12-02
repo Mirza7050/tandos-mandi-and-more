@@ -33,5 +33,5 @@ use the editor.
 
 - The home page is assembled from section components in `src/components/site/`; visitor-facing copy and placeholders live in `content.ts` there, so details can be swapped without touching layout.
 - All scroll motion (GSAP ScrollTrigger + Lenis) is wired in `src/components/site/animations.ts` via class and `data-*` hooks; components stay presentational so the page server-renders fully without JS.
-- Images are real files in `public/assets/`, referenced as `/assets/<file>` through `src/components/site/images.ts` with their pixel sizes; never Lovable asset pointers (`/__l5e/` URLs), because the site is also deployed to Vercel, which cannot serve them.
+- Images live in `tandos_images/website_assets/` (aliased via `@tandos-images`), read through `src/components/site/images.ts` with their pixel sizes so Vite bundles them cleanly for all hosts; never Lovable asset pointers (`/__l5e/` URLs), because external hosts cannot serve them.
 - Colours come only from the tokens in `src/styles.css` (`flame`, `ink`, `paper`); no hard-coded colour utilities, to keep the brand palette consistent.

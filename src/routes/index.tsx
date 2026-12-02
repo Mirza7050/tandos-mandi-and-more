@@ -1,23 +1,52 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { About } from "@/components/site/About";
+import { Chapters } from "@/components/site/Chapters";
+import { ContactCta } from "@/components/site/ContactCta";
+import { Hero } from "@/components/site/Hero";
+import { MenuSection } from "@/components/site/MenuSection";
+import { SiteNav } from "@/components/site/SiteNav";
+import { Testimonials } from "@/components/site/Testimonials";
+import { initSite } from "@/components/site/animations";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Tando's — Flame Grilled Chicken, Hyderabad";
+const description =
+  "Big Flavour. Real Fire. Tando's. Flame grilled chicken, mandi, wraps and shawarma in Hyderabad.";
+
+// No og:image here: hosting supplies the share preview for the home page.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!root.current) return;
+    return initSite(root.current);
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div ref={root}>
+      <SiteNav />
+      <main>
+        <Hero />
+        <MenuSection />
+        <Chapters />
+        <Testimonials />
+        <About />
+        <ContactCta />
+      </main>
     </div>
   );
 }

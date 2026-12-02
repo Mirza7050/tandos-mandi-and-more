@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The home page is assembled from section components in `src/components/site/`; visitor-facing copy and placeholders live in `content.ts` there, so details can be swapped without touching layout.
+- All scroll motion (GSAP ScrollTrigger + Lenis) is wired in `src/components/site/animations.ts` via class and `data-*` hooks; components stay presentational so the page server-renders fully without JS.
+- Images are Lovable asset pointers in `src/assets/`, read through `src/components/site/images.ts` with their pixel sizes, so layout space is reserved.
+- Colours come only from the tokens in `src/styles.css` (`flame`, `ink`, `paper`); no hard-coded colour utilities, to keep the brand palette consistent.

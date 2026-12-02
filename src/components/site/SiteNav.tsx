@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navLinks, orderHref } from "./content";
+import { navLinks, orderHref, orderIsExternal } from "./content";
 import { pics } from "./images";
 import { container } from "./ui";
 
@@ -32,6 +32,7 @@ export function SiteNav() {
         <div className="flex items-center gap-3">
           <a
             href={orderHref}
+            {...(orderIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="eyebrow bg-primary px-5 py-3 text-primary-foreground transition-colors duration-300 hover:bg-ink md:px-7 md:py-3.5"
           >
             Order now

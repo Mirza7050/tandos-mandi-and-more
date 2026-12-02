@@ -9,8 +9,17 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** Where every ORDER NOW button leads. */
-export const orderHref = "#contact";
+/**
+ * The restaurant's WhatsApp number in international format, digits only (e.g. "9198…").
+ * Empty until the real number is supplied — never invent one.
+ */
+export const whatsappNumber = "";
+
+/** ORDER NOW opens a WhatsApp chat once the number is set; until then it leads to the contact section. */
+export const orderHref = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi Tando's, I'd like to place an order.")}`
+  : "#contact";
+export const orderIsExternal = orderHref.startsWith("http");
 
 export const dishes = [
   {

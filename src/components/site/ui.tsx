@@ -26,6 +26,7 @@ export function CtaLink({
   return (
     <a
       href={href}
+      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         "eyebrow group/cta inline-flex items-center gap-3 px-7 py-4 transition-colors duration-300",
         tones[tone],

@@ -1,4 +1,4 @@
-import logo from "@tandos-images/website_assets/tandos_logo.png";
+import logo from "@tandos-images/website_assets/charco_logo.svg";
 import bottomBun from "@tandos-images/website_assets/burger_bottom_bun.webp";
 import chicken from "@tandos-images/website_assets/burger_grilled_chicken.webp";
 import tomato from "@tandos-images/website_assets/burger_tomato.webp";
@@ -10,7 +10,6 @@ import wrap from "@tandos-images/website_assets/chicken_wrap.webp";
 import shawarma from "@tandos-images/website_assets/chicken_shawarma.webp";
 import grill from "@tandos-images/website_assets/flame_grill.webp";
 import platter from "@tandos-images/website_assets/grilled_chicken_platter.webp";
-import shop from "@tandos-images/website_assets/shop.PNG";
 import chilliDried from "@tandos-images/website_assets/deco_chilli_dried.webp";
 import chilliFlakes from "@tandos-images/website_assets/deco_chilli_flakes.webp";
 import chilliFresh from "@tandos-images/website_assets/deco_chilli_fresh.webp";
@@ -25,7 +24,7 @@ export type Pic = { src: string; w: number; h: number };
 const pic = (src: string, w: number, h: number): Pic => ({ src, w, h });
 
 export const pics = {
-  logo: pic(logo, 720, 555),
+  logo: pic(logo, 360, 256),
   bottomBun: pic(bottomBun, 1000, 334),
   chicken: pic(chicken, 1000, 496),
   tomato: pic(tomato, 1000, 362),
@@ -37,7 +36,6 @@ export const pics = {
   shawarma: pic(shawarma, 483, 1415),
   grill: pic(grill, 960, 1200),
   platter: pic(platter, 960, 1200),
-  shop: pic(shop, 1011, 1237),
   chilliDried: pic(chilliDried, 304, 476),
   chilliFlakes: pic(chilliFlakes, 261, 293),
   chilliFresh: pic(chilliFresh, 400, 311),

@@ -1,4 +1,4 @@
-# Tandos Mandi And More
+# Charco — Flame Grilled Chicken
 
 Implement exactly the screenshot and nothing else
 

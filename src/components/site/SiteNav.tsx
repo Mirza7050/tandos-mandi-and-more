@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navLinks, orderHref, orderIsExternal } from "./content";
+import { brand, navLinks, orderHref, orderIsExternal } from "./content";
 import { pics } from "./images";
 import { container } from "./ui";
 
@@ -12,13 +12,13 @@ export function SiteNav() {
         <a
           href="#home"
           className="shrink-0 rounded-md bg-ink-foreground px-2.5 py-1 transition-transform duration-300 hover:scale-[1.03]"
-          aria-label="Tando's — home"
+          aria-label={`${brand.name} — home`}
         >
           <img
             src={pics.logo.src}
             width={pics.logo.w}
             height={pics.logo.h}
-            alt="Tando's Flame Grilled Chicken"
+            alt={`${brand.name} ${brand.tagline}`}
             className="h-10 w-auto md:h-13"
           />
         </a>
@@ -54,7 +54,11 @@ export function SiteNav() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-ink-foreground/10 bg-ink lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="border-t border-ink-foreground/10 bg-ink lg:hidden"
+        >
           <ul className={`${container} flex flex-col py-4`}>
             {navLinks.map((l, i) => (
               <li key={l.href} className="border-b border-ink-foreground/10 last:border-0">
@@ -71,7 +75,10 @@ export function SiteNav() {
           </ul>
         </nav>
       )}
-      <div className="nav-progress pointer-events-none h-[2px] w-full origin-left scale-x-0 bg-primary" aria-hidden />
+      <div
+        className="nav-progress pointer-events-none h-[2px] w-full origin-left scale-x-0 bg-primary"
+        aria-hidden
+      />
     </header>
   );
 }

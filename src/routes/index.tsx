@@ -10,9 +10,9 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { Testimonials } from "@/components/site/Testimonials";
 import { initSite } from "@/components/site/animations";
 
-const title = "Tando's — Flame Grilled Chicken, Hyderabad";
+const title = "Charco — Flame Grilled Chicken";
 const description =
-  "Big Flavour. Real Fire. Tando's. Flame grilled chicken, mandi, wraps and shawarma in Hyderabad.";
+  "Big Flavour. Real Fire. Charco. Flame grilled chicken, mandi, wraps and shawarma.";
 
 // No og:image here: hosting supplies the share preview for the home page.
 export const Route = createFileRoute("/")({

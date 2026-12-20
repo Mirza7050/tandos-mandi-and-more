@@ -83,7 +83,7 @@
 }
 
 :root {
-  /* Tando's: flame red, pure black, clean white — taken from the logo. */
+  /* Brand palette: flame red, pure black, clean white. */
   --radius: 0.25rem;
   --flame: oklch(0.565 0.232 28.5);
   --flame-deep: oklch(0.46 0.19 28.5);

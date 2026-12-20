@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 256" width="360" height="256" role="img" aria-label="Charco Flame Grilled">
+  <!-- Flame mark -->
+  <path
+    fill="#dc2626"
+    d="M182 10c4 22-14 34-12 52 1 9 7 15 13 15 7 0 11-7 10-16 14 10 22 25 20 41-2 15-15 24-33 24-21 0-36-13-36-33 0-16 9-28 19-39-1 10 3 16 8 16 6 0 9-6 6-14-4-12-2-28 15-46Z"
+  />
+  <path
+    fill="#dc2626"
+    d="M138 66c-10 10-16 21-15 33 1 11 8 19 19 22-5-7-6-16-2-25 3-8 6-13 5-20-2-4-4-7-7-10Zm84 0c10 10 16 21 15 33-1 11-8 19-19 22 5-7 6-16 2-25-3-8-6-13-5-20 2-4 4-7 7-10Z"
+    opacity="0.9"
+  />
+
+  <!-- Grill skewer bar -->
+  <rect x="44" y="114" width="272" height="5" rx="2.5" fill="#141414" />
+  <rect x="134" y="109" width="22" height="15" rx="5" fill="#dc2626" />
+  <rect x="169" y="109" width="22" height="15" rx="5" fill="#dc2626" />
+  <rect x="204" y="109" width="22" height="15" rx="5" fill="#dc2626" />
+
+  <!-- Bold geometric wordmark: CHARCO -->
+  <g fill="#141414">
+    <!-- C -->
+    <path d="M80 152H68v-6H52v40h16v-6h12v10a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v10Z" />
+    <!-- H -->
+    <path d="M88 134h12v26h16v-26h12v64h-12v-26h-16v26H88v-64Z" />
+    <!-- A -->
+    <path fill-rule="evenodd" d="M149 134h14l13 64h-13l-3-16h-8l-3 16h-13l13-64Zm7 13-3.5 23h7L156 147Z" />
+    <!-- R -->
+    <path fill-rule="evenodd" d="M184 134h30a10 10 0 0 1 10 10v14c0 5-3 8-8 10l8 30h-13l-7-28h-8v28h-12v-64Zm12 12v13h14c1.5 0 2-1 2-3v-7c0-2-.5-3-2-3h-14Z" />
+    <!-- C -->
+    <path d="M272 152h-12v-6h-16v40h16v-6h12v10a8 8 0 0 1-8 8h-24a8 8 0 0 1-8-8v-48a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v10Z" />
+    <!-- O -->
+    <path fill-rule="evenodd" d="M290 134h20a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10h-20a10 10 0 0 1-10-10v-44a10 10 0 0 1 10-10Zm2 12v40h16v-40h-16Z" />
+  </g>
+
+  <!-- Ribbon -->
+  <path fill="#141414" d="M58 212h244l-10 15 10 15H58l10-15-10-15Z" />
+  <circle cx="88" cy="227" r="3.5" fill="#dc2626" />
+  <circle cx="272" cy="227" r="3.5" fill="#dc2626" />
+  <text
+    x="180"
+    y="231.5"
+    text-anchor="middle"
+    fill="#fafafa"
+    font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="12"
+    font-weight="800"
+    letter-spacing="4"
+  >
+    FLAME GRILLED
+  </text>
+</svg>

@@ -81,11 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tando's — Flame Grilled Chicken, Hyderabad" },
-      { name: "description", content: "Tando's flame grilled chicken in Hyderabad. Big flavour. Real fire." },
-      { name: "author", content: "Tando's" },
-      { property: "og:title", content: "Tando's — Flame Grilled Chicken, Hyderabad" },
-      { property: "og:description", content: "Tando's flame grilled chicken in Hyderabad. Big flavour. Real fire." },
+      { title: "Charco — Flame Grilled Chicken" },
+      { name: "description", content: "Charco flame grilled chicken. Big flavour. Real fire." },
+      { name: "author", content: "Charco" },
+      { property: "og:title", content: "Charco — Flame Grilled Chicken" },
+      {
+        property: "og:description",
+        content: "Charco flame grilled chicken. Big flavour. Real fire.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -94,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
